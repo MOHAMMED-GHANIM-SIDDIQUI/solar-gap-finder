@@ -1,0 +1,9 @@
+[project]
+name = "solar-gap-finder"
+version = "1.0.0"
+description = "Tells a solar plant that made no power from a plant nobody heard from"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[tool.setuptools]
+packages = ["gapfinder"]
