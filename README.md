@@ -1,16 +1,14 @@
-<a href="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/header-dark.svg"><img src="images/header-light.svg" width="100%" alt="Solar gap finder: a missing reading is not zero"></picture></a>
+<a href="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/header-dark.svg"><img src="images/header-light.svg" width="100%" alt="Solar Gap Finder. Separates real plant faults from missing readings."></picture></a>
 
-Tells a rooftop solar plant that made no power from a plant nobody heard from. On the live page, one switch shows how counting missing readings as zero sends a technician to seven healthy roofs.
+Analyses daily readings from rooftop solar plants and separates real faults from missing data. The live page shows how the ranking changes when missing readings are counted as zero.
 
-**[Open the live page](https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/)** &nbsp; [![Tests](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder/actions/workflows/tests.yml)
+**[Live demo](https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/)** &nbsp; [![Tests](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder/actions/workflows/tests.yml)
 
-<a href="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/demo-dark.webp"><img src="images/demo.webp" width="100%" alt="A heat map of 75 plants. Counting gaps as zero pushes healthy plants to the top of the worst list"></picture></a>
+<a href="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/demo-dark.webp"><img src="images/demo.webp" width="100%" alt="A heat map of 75 plants. When gaps are counted as zero, healthy plants move to the top of the list"></picture></a>
 
-## Why it matters
+## Background
 
-Monitoring portals drop out all the time. If a missing day is saved as 0 kWh, a healthy plant with a bad internet connection looks worse than a plant with a dead inverter.
-
-In the made-up fleet here, **7 of the 10 "worst" plants would be healthy**.
+Monitoring portals often miss readings. If a missing day is stored as 0 kWh, a healthy plant with a poor internet connection can look worse than a plant with a failed inverter. In the sample data used here, **7 of the 10 lowest plants would actually be healthy**.
 
 ```text
 $ python3 -m gapfinder
@@ -40,14 +38,14 @@ flowchart LR
     G -- no --> I[Nothing to do]
 ```
 
-- **Neighbours** cancel out the weather. A cloudy week is not a fault.
-- **The plant's own good days** cancel out the roof. Facing the wrong way is not a fault.
-- **A gap is skipped.** It never starts, extends or ends a run of low days, and it is never filled in.
-- **Coverage is always shown** next to performance, so you can see how sure the answer is.
+- **Nearby plants.** Each plant is compared with others in its region on the same day, which removes the effect of weather.
+- **Its own history.** Each plant is also compared with its better days, which removes the effect of roof direction and shading.
+- **Missing days.** Gaps are skipped. They do not start, extend or end a run of low days, and they are not filled in.
+- **Coverage.** The share of days with readings is shown next to the performance figure.
 
-## Use it on your own data
+## Using your own data
 
-You need Python 3.10 or later. There is nothing to install. Leave `kwh` empty when a reading is missing.
+Requires Python 3.10 or later, with no other packages. Leave `kwh` empty when a reading is missing.
 
 ```csv
 plant,region,size_kwp,date,kwh
@@ -60,30 +58,30 @@ python3 -m gapfinder readings.csv
 python3 -m unittest                  # 11 tests
 ```
 
-The tests hide four faults in the fleet. The code finds all four, within three days of the right date, and reports no false ones.
+The tests place four faults in the sample data. All four are found within three days of the correct date, with no false positives.
 
-## Where it came from
+## Related work
 
-I collect readings for 75 real rooftop plants from several monitoring portals. Of 14,030 plant-days on record, 11,097 arrived automatically, and every missing one still shows as missing. The data in this repository is made up.
+For Birkan I collect readings from 75 rooftop plants across several monitoring portals. Of 14,030 plant-days on record, 11,097 were collected automatically, and the missing ones are shown as missing. The data in this repository is generated.
 
-## Limits
+## Limitations
 
-- It needs at least four neighbours in a region to compare with.
-- A plant that has been faulty for most of the period can start to look normal.
-- It says that something is wrong, not what. That is still the technician's job.
+- At least four plants per region are needed for the comparison.
+- A plant that has been faulty for most of the period may appear normal.
+- The tool reports that there is a problem but does not identify the cause.
 
-## More from this series
+## Other projects
 
-I am the only engineer on a glass and solar manufacturer's AI and automation work. Their code is private, so I rebuilt the ideas that mattered most as small public projects, with AI coding agents and made-up data.
+I am the only engineer on the Birkan Engineering project, for a glass and solar manufacturer. The company's code is private, so I have rebuilt some of the main ideas as small public projects with sample data. They were developed with AI coding agents.
 
-| Project | What it shows | Live |
+| Project | Description | Demo |
 | --- | --- | --- |
-| [Glass cut planner](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner) | Cut an order with less waste | [Open](https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/) |
-| [Gate ledger](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger) | Attendance on a broken network | [Open](https://mohammed-ghanim-siddiqui.github.io/gate-ledger/) |
-| [WhatsApp sender guard](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/whatsapp-sender-guard) | Never message anyone twice | [Open](https://mohammed-ghanim-siddiqui.github.io/whatsapp-sender-guard/) |
-| [Order intake AI](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/order-intake-ai) | Every value traced to its source | [Open](https://mohammed-ghanim-siddiqui.github.io/order-intake-ai/) |
-| [Resume evidence match](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match) | Every score shows its proof | [Open](https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/) |
-| [Lead audit desk](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/lead-audit-desk) | 60,000 leads, checked in seconds | [Open](https://mohammed-ghanim-siddiqui.github.io/lead-audit-desk/) |
-| [Safe publish](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/safe-publish) | No half-finished releases | [Open](https://mohammed-ghanim-siddiqui.github.io/safe-publish/) |
+| [Glass Cut Planner](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner) | Cutting plans for glass orders | [Open](https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/) |
+| [Gate Ledger](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger) | Offline attendance tracking | [Open](https://mohammed-ghanim-siddiqui.github.io/gate-ledger/) |
+| [WhatsApp Sender Guard](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/whatsapp-sender-guard) | Prevents duplicate messages | [Open](https://mohammed-ghanim-siddiqui.github.io/whatsapp-sender-guard/) |
+| [Order Intake AI](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/order-intake-ai) | Order extraction with source checking | [Open](https://mohammed-ghanim-siddiqui.github.io/order-intake-ai/) |
+| [Resume Evidence Match](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match) | Resume matching with evidence | [Open](https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/) |
+| [Lead Audit Desk](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/lead-audit-desk) | Follow-up audit for sales leads | [Open](https://mohammed-ghanim-siddiqui.github.io/lead-audit-desk/) |
+| [Safe Publish](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/safe-publish) | Website publishing with rollback | [Open](https://mohammed-ghanim-siddiqui.github.io/safe-publish/) |
 
-[Mohammed Ghanim Siddiqui](https://github.com/MOHAMMED-GHANIM-SIDDIQUI), forward deployed AI engineer. [MIT licence](LICENSE).
+[Mohammed Ghanim Siddiqui](https://github.com/MOHAMMED-GHANIM-SIDDIQUI) | [Portfolio](https://mohammed-ghanim-siddiqui.github.io/) | [MIT licence](LICENSE)

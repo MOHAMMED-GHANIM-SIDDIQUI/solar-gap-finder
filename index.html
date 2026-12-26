@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solar gap finder</title>
-<meta name="description" content="75 rooftops, 120 days. One switch shows how counting missing readings as zero sends a technician to healthy plants.">
-<meta property="og:title" content="Solar gap finder">
-<meta property="og:description" content="A missing reading is not zero. See what happens when it is treated as one.">
+<title>Solar Gap Finder</title>
+<meta name="description" content="Compares daily readings from 75 rooftop solar plants and separates real faults from missing data.">
+<meta property="og:title" content="Solar Gap Finder">
+<meta property="og:description" content="Separates real solar plant faults from missing readings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/">
 <meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/images/share.png">
@@ -18,15 +18,15 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><b>Solar gap finder</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder">Code on GitHub</a></header>
+<header class="top"><b>Solar Gap Finder</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder">Code on GitHub</a></header>
 <main>
 <section class="intro">
-  <h1>A missing reading is not zero</h1>
-  <p class="lead">Each row is a rooftop solar plant and each square is a day. Worst plants sit at the top. Flip the switch and watch healthy plants climb to the top for no reason.</p>
+  <h1>Solar faults and missing readings</h1>
+  <p class="lead">Each row is a rooftop solar plant and each square is one day, with the lowest performing plants at the top. Switch between the two views to see how the ranking changes when missing readings are counted as zero.</p>
 
   <div class="night" id="night">
     <div class="switch" role="group" aria-label="How to treat missing readings">
-      <button type="button" data-zero="0" aria-pressed="true">Show gaps as gaps</button>
+      <button type="button" data-zero="0" aria-pressed="true">Keep gaps</button>
       <button type="button" data-zero="1" aria-pressed="false">Count gaps as zero</button>
     </div>
     <p class="verdict" id="verdict" aria-live="polite"></p>
@@ -37,21 +37,21 @@
 
 <section class="calls">
   <div class="lists">
-    <h2>Two problems, two phone calls</h2>
-    <p class="lead">A real fault needs a technician. A gap needs someone to fix the data feed. Mixing them up wastes a day on the wrong roof.</p>
-    <h3>Send a technician</h3><div class="chips" id="tech"></div>
-    <h3>Fix the data feed</h3><div class="chips" id="feed"></div>
+    <h2>Faults and data issues</h2>
+    <p class="lead">A faulty plant needs a technician, while missing readings need someone to check the data connection. The tool lists the two separately.</p>
+    <h3>Needs a technician</h3><div class="chips" id="tech"></div>
+    <h3>Needs a data check</h3><div class="chips" id="feed"></div>
   </div>
   <div class="pane detail" id="detail"></div>
 </section>
 
 <section>
-  <h2>How it tells them apart</h2>
+  <h2>How it works</h2>
   <div class="how">
-    <div><h3>Ask the neighbours</h3><p>Each plant is compared with others in its region on the same day, so a cloudy week never looks like a fault.</p></div>
-    <div><h3>Know what is normal here</h3><p>A roof that faces the wrong way always makes less. It is measured against its own good days.</p></div>
-    <div><h3>Wait for a pattern</h3><p>Four low days in a row make a fault. One bad day does not. A gap neither starts nor ends a run.</p></div>
-    <div><h3>Never fill a hole</h3><p>Missing days are left out of the average and reported as coverage, so everyone sees how sure the answer is.</p></div>
+    <div><h3>Compare with nearby plants</h3><p>Each plant is compared with others in the same region on the same day, so cloudy weather is not reported as a fault.</p></div>
+    <div><h3>Adjust for each roof</h3><p>Some roofs produce less because of their direction or shading. Each plant is also compared with its own better days.</p></div>
+    <div><h3>Look for a pattern</h3><p>A fault is reported after four low days in a row. Days without a reading are skipped.</p></div>
+    <div><h3>Report coverage</h3><p>Missing days are left out of the average, and the share of days with readings is shown next to the result.</p></div>
   </div>
 </section>
 </main>

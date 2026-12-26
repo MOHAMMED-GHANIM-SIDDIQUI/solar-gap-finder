@@ -1,6 +1,7 @@
 // This page only draws. The analysis runs in Python: see build_page_data.py.
 const data = await (await fetch(new URL("data.json", import.meta.url))).json();
 
+const LABEL = { "send a technician": "needs a technician", "fix the data feed": "needs a data check", "nothing to do": "working normally" };
 const $ = (id) => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const byId = new Map(data.plants.map((p) => [p.id, p]));
@@ -79,8 +80,8 @@ function tags() {
 function verdict() {
   const healthy = data.wrong.slice(0, 10).filter((id) => byId.get(id).fault_from === null).length;
   $("verdict").innerHTML = zero
-    ? `<span class="big">${healthy} of the 10 worst plants are healthy</span>A technician would climb ${healthy} roofs to find nothing wrong, while real faults sit further down the list.`
-    : `<span class="big">The 4 worst plants all have a real fault</span>Every other plant is working. The blue stretches are days when no reading arrived.`;
+    ? `<span class="big">${healthy} of the 10 lowest plants have no fault</span>With gaps counted as zero, ${healthy} healthy plants rank above plants with real faults.`
+    : `<span class="big">The 4 lowest plants all have a real fault</span>The other plants are working normally. Blue marks days with no reading.`;
 }
 
 function flip(to) {
@@ -152,9 +153,9 @@ function pick(id) {
     }
   });
   const text = p.fault_from !== null
-    ? `Output dropped on day ${p.fault_from + 1} and stayed low. In this made-up fleet the cause is: ${p.truth.toLowerCase()}.`
-    : p.action === "fix the data feed" ? "It makes normal power whenever a reading arrives. The readings are the problem, not the roof." : "Working normally, with readings on almost every day.";
-  $("detail").innerHTML = `<h3>${p.id}: ${p.action}</h3><p>${text}</p>
+    ? `Output dropped on day ${p.fault_from + 1} and stayed low. In this sample data the cause is: ${p.truth.toLowerCase()}.`
+    : p.action === "fix the data feed" ? "Output is normal on the days with readings, so the issue is in the data connection." : "Working normally, with readings on almost every day.";
+  $("detail").innerHTML = `<h3>${p.id}: ${LABEL[p.action] ?? p.action}</h3><p>${text}</p>
 <svg viewBox="0 0 ${W} ${H + 34}" role="img" aria-label="Daily output of ${p.id} as a share of normal">${gaps}
 ${[0, 0.5, 1].map((r) => `<path d="M${L} ${y(r)}H${W}" stroke="var(--rule)"/><text x="${L - 10}" y="${y(r) + 6}" text-anchor="end">${r * 100}%</text>`).join("")}
 <path d="${line}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
