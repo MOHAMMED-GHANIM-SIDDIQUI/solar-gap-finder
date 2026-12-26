@@ -6,7 +6,7 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const byId = new Map(data.plants.map((p) => [p.id, p]));
 const canvas = $("map");
 const ctx = canvas.getContext("2d");
-const GAP = [46, 127, 147];
+const GAP = [84, 104, 224];
 let zero = false;
 let mix = 0; // 0 shows gaps, 1 shows them as zero
 let picked = null;
@@ -50,7 +50,7 @@ function draw() {
   const order = [...data.plants].sort((a, b) => Math.abs(right.get(a.id) - wrong.get(a.id)) - Math.abs(right.get(b.id) - wrong.get(b.id)));
   for (const p of order) {
     const y = rowOf(p.id) * row;
-    if (mix > 0 && mix < 1) { ctx.fillStyle = "#071D1F"; ctx.fillRect(0, y, w, row); }
+    if (mix > 0 && mix < 1) { ctx.fillStyle = "#0d0f2b"; ctx.fillRect(0, y, w, row); }
     const cells = COLOURS.get(p.id);
     for (let d = 0; d < data.days; d++) {
       ctx.fillStyle = cells[d] ?? gap;
@@ -58,7 +58,7 @@ function draw() {
     }
   }
   if (picked) {
-    ctx.strokeStyle = "#EAF5F1";
+    ctx.strokeStyle = "#f0f2ff";
     ctx.lineWidth = 2;
     ctx.strokeRect(1, rowOf(picked) * row - 1, w - 2, row + 1);
   }
