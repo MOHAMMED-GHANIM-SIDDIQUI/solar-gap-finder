@@ -62,7 +62,7 @@ The tests place four faults in the sample data. All four are found within three 
 
 ## Related work
 
-For Birkan I collect readings from 75 rooftop plants across several monitoring portals. Of 14,030 plant-days on record, 11,097 were collected automatically, and the missing ones are shown as missing. The data in this repository is generated.
+For Birkan I collect readings from 75 rooftop plants across several monitoring portals. Up to August 2026, 11,097 of the 14,030 daily records had been collected automatically, and missing readings are shown as missing. The data in this repository is generated.
 
 ## Limitations
 
